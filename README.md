@@ -1,49 +1,49 @@
-# Security Engineering Tools
+# Outils d'ingénierie sécurité
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue?logo=python&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1+-5391FE?logo=powershell&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-A collection of utility scripts and tools used in **physical security system engineering**, primarily around the Nedap AEOS access control ecosystem.
+Collection de scripts utilitaires pour l'**ingénierie de systèmes de sécurité physique**, principalement autour de l'écosystème Nedap AEOS.
 
-## Tools
+## Outils
 
-### 1. Wiegand Converter (`wiegand-converter/`)
+### 1. Convertisseur Wiegand (`wiegand-converter/`)
 
-Badge number conversion utilities for Wiegand-based access control systems. Includes SHA-256 hashing and linear transformation methods for mapping card numbers between systems.
+Utilitaires de conversion de numéros de badges pour les systèmes de contrôle d'accès Wiegand. Inclut le hachage SHA-256 et la transformation linéaire pour le mapping de numéros de cartes entre systèmes.
 
 ```bash
 python wiegand-converter/wiegand_converter.py
 ```
 
-### 2. Bernex Padel Integration (`bernex-padel/`)
+### 2. Intégration Bernex Padel (`bernex-padel/`)
 
-Integration bridge between the MatchPoint padel court booking system and Nedap AEOS. Fetches reservations and creates visitor entries via SOAP.
+Pont d'intégration entre le système de réservation de terrains de padel MatchPoint et Nedap AEOS. Récupère les réservations et crée des entrées visiteurs via SOAP.
 
 ```bash
-# Configure environment variables first (see .env.example)
+# Configurer les variables d'environnement (voir .env.example)
 python bernex-padel/padel_integration.py
 ```
 
-### 3. AEOS Import File Generator (`aeos-import-file-generator/`)
+### 3. Générateur de fichier d'import AEOS (`aeos-import-file-generator/`)
 
-Generates AEOS-compatible bulk import CSV files from accreditation lists. Handles badge number assignment, date parsing, and the full 60+ column AEOS import format.
-
-```bash
-python aeos-import-file-generator/generate_import.py --input list.csv --output import.csv
-```
-
-### 4. AEOS Visitor Import (`aeos-visitor-import/`)
-
-Processes visitor lists and produces AEOS import files using function 9 (person upsert) with carrier type 5 (visitor). Uses pandas for data transformation.
+Génère des fichiers CSV d'import en masse compatibles AEOS à partir de listes d'accréditation. Gère l'attribution de numéros de badges, le parsing de dates, et le format complet d'import AEOS (60+ colonnes).
 
 ```bash
-python aeos-visitor-import/process_import.py --input visitors.csv
+python aeos-import-file-generator/generate_import.py --input liste.csv --output import.csv
 ```
 
-### 5. SSH Remote Audit (`ssh-remote-audit/`)
+### 4. Import visiteurs AEOS (`aeos-visitor-import/`)
 
-PowerShell script that audits AEPU (AEOS Processing Unit) devices via SSH to verify JMX Remote configuration across a fleet of controllers.
+Traite des listes de visiteurs et produit des fichiers d'import AEOS en utilisant la fonction 9 (upsert personne) avec le type porteur 5 (visiteur). Utilise pandas pour la transformation de données.
+
+```bash
+python aeos-visitor-import/process_import.py --input visiteurs.csv
+```
+
+### 5. Audit SSH distant (`ssh-remote-audit/`)
+
+Script PowerShell qui audite les équipements AEPU (AEOS Processing Unit) via SSH pour vérifier la configuration JMX Remote sur un parc de contrôleurs.
 
 ```powershell
 .\ssh-remote-audit\ssh_audit.ps1 -SshUser root
@@ -55,32 +55,32 @@ PowerShell script that audits AEPU (AEOS Processing Unit) devices via SSH to ver
 git clone https://github.com/jmanu1983/security-engineering-tools.git
 cd security-engineering-tools
 
-# Python dependencies
+# Dépendances Python
 pip install -r requirements.txt
 
-# Copy and configure environment variables
+# Copier et configurer les variables d'environnement
 cp .env.example .env
 ```
 
-## Project Structure
+## Structure du projet
 
 ```
 security-engineering-tools/
 ├── wiegand-converter/
-│   └── wiegand_converter.py        # Badge number converter
+│   └── wiegand_converter.py        # Convertisseur de numéros de badges
 ├── bernex-padel/
-│   └── padel_integration.py        # Padel → AEOS bridge
+│   └── padel_integration.py        # Pont Padel → AEOS
 ├── aeos-import-file-generator/
-│   └── generate_import.py          # AEOS import CSV generator
+│   └── generate_import.py          # Générateur CSV d'import AEOS
 ├── aeos-visitor-import/
-│   └── process_import.py           # Visitor import processor
+│   └── process_import.py           # Processeur d'import visiteurs
 ├── ssh-remote-audit/
-│   └── ssh_audit.ps1               # AEPU SSH auditor
-├── .env.example                    # Environment variable template
-├── requirements.txt                # Python dependencies
+│   └── ssh_audit.ps1               # Auditeur SSH AEPU
+├── .env.example                    # Modèle de variables d'environnement
+├── requirements.txt                # Dépendances Python
 └── README.md
 ```
 
-## License
+## Licence
 
-This project is licensed under the MIT License.
+Ce projet est sous licence MIT.
